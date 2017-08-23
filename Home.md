@@ -1,6 +1,4 @@
-# Getting Started
-
-### Novice:
+## Being a novice:
 
 It took me a while to work out how to build the new container, normally this is just done "automaticaly" using a docker 'create' or 'run' command.
 
