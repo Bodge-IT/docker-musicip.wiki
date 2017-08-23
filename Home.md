@@ -2,19 +2,21 @@
 
 ### Novice:
 
-It took me a while to work out how to build the new container, normally this is just done "automaticaly" using a docker create or run command.
+It took me a while to work out how to build the new container, normally this is just done "automaticaly" using a docker 'create' or 'run' command.
 
-@justifiably hasn't crreated a docker image, so you need to build your own.
+@justifiably hasn't created a docker image, so you need to build your own.
 
 I used:
+
 `docker build -t musicip --label musicip github.com/justifiably/docker-musicip`
 
-This provides an ID after a successful build  
-at first.
+If you're lucky, this pulls all the necessary files from @justifiably's repo and builds a container, usually identified with a random alpha/numeric ID.
 
-This pulls all the necessary files from @justifiably's repo and builds a container, usually identified with a random alpha/numeric id.
+Then you need to setup the container with a run command like:
 
-As that didn't really work, I forked his repo and modded things to suite my network & setup.
+`docker run -d --name=musicip -p 10002:10002 -e PUID=500 -e PGID=500 -e TZ=Europe/London -v /mnt/media/music:/mnt/media/music -v /home/core/musicip:/home/musicip`
+
+As that didn't really work for me, I forked his repo and modded things to suite my network & setup.
 
 Basically I wanted to make the mmm.ini file and the database accessible to my host and hopefully LMS.
 
